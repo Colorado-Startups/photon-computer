@@ -24,7 +24,10 @@
     "dryrun-hardware": {
       "$comment": "Compile and validate parameters across all photonic, CAD, FDTD, and Blender starter scripts.",
       "before": [
-        ["python3", "-m", "py_compile", "03_hardware/photonic_ic/photon_core_cell.py", "03_hardware/mechanical_cad/photon_chassis.py", "03_hardware/simulation/waveguide_fdtd_starter.py", "05_3d_vision/blender/generate_photon_scenes.py"]
+        ["python3", "-m", "py_compile", "03_hardware/photonic_ic/photon_core_cell.py", "03_hardware/mechanical_cad/photon_chassis.py", "03_hardware/simulation/waveguide_fdtd_starter.py", "05_3d_vision/blender/generate_photon_scenes.py"],
+        ["python3", "03_hardware/photonic_ic/photon_core_cell.py", "--dry-run"],
+        ["python3", "03_hardware/simulation/waveguide_fdtd_starter.py", "--dry-run"],
+        ["python3", "05_3d_vision/blender/generate_photon_scenes.py", "--dry-run"]
       ],
       "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--dry-run"]
     },

@@ -10,7 +10,7 @@ All dimensions are millimeters and represent community v0.1 design goals.
 Run stdlib validation (CI default):
   python3 03_hardware/mechanical_cad/photon_chassis.py --dry-run
 
-Run STEP/STL/GLB export (cloud runner or local build123d env):
+Run STEP/STL export (cloud runner or local build123d env):
   python3 03_hardware/mechanical_cad/photon_chassis.py --out build/
 """
 
@@ -57,12 +57,18 @@ def validate_specs() -> list[str]:
     if CORE_BLADE.width_mm <= 2 * CORE_BLADE.wall_mm:
         errs.append("CORE_BLADE width too thin for walls")
     for ff in FORM_FACTORS:
+        if ff.wall_mm <= 0.0:
+            errs.append(f"{ff.name}: wall_mm must be > 0")
+            continue
         inner_w = ff.width_mm - 2 * ff.wall_mm
-        inner_d = ff.depth_mm - 2 * ff.wall_mm
+        inner_d = ff.depth_mm - ff.wall_mm
+        inner_h = ff.height_mm - 2 * ff.wall_mm
         if inner_w < CORE_BLADE.width_mm:
             errs.append(f"{ff.name}: inner width {inner_w} mm smaller than blade width {CORE_BLADE.width_mm} mm")
         if inner_d < CORE_BLADE.depth_mm:
             errs.append(f"{ff.name}: inner depth {inner_d} mm smaller than blade depth {CORE_BLADE.depth_mm} mm")
+        if inner_h < CORE_BLADE.height_mm:
+            errs.append(f"{ff.name}: inner height {inner_h} mm smaller than blade height {CORE_BLADE.height_mm} mm")
         if ff.core_slots < 1:
             errs.append(f"{ff.name}: must hold at least 1 core slot")
         if ff.name == "stack_block" and ff.vertical_alignment_pins < 2:
@@ -88,10 +94,12 @@ def build_cad(out_dir: Path) -> list[str]:
     for ff in FORM_FACTORS:
         with bd.BuildPart() as shell:
             bd.Box(ff.width_mm, ff.depth_mm, ff.height_mm)
+            # Subtract full depth shifted by -wall_mm so Y spans [-D/2 - t, D/2 - t],
+            # leaving an exact wall_mm back wall and a clean open front bay.
             with bd.Locations((0.0, -ff.wall_mm, 0.0)):
                 bd.Box(
                     ff.width_mm - 2 * ff.wall_mm,
-                    ff.depth_mm - ff.wall_mm,
+                    ff.depth_mm,
                     ff.height_mm - 2 * ff.wall_mm,
                     mode=bd.Mode.SUBTRACT,
                 )

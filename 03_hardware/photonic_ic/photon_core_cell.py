@@ -31,7 +31,7 @@ class PhotonCoreSpec:
     ring_radius_um: float = 10.0
     ring_gap_um: float = 0.20
     mzi_delta_length_um: float = 20.0
-    pitch_y_um: float = 45.0
+    pitch_y_um: float = 90.0
     layer_core: tuple[int, int] = (1, 0)
 
     def validate(self) -> list[str]:
@@ -71,13 +71,12 @@ def build_gdsfactory_cell(spec: PhotonCoreSpec, out_dir: Path) -> dict[str, str]
         )
         ring.dmove((mzi.dxmax + 20.0, y_off))
 
-        route = gf.routing.route_single(
+        gf.routing.route_single(
             c,
             port1=mzi.ports["o2"],
             port2=ring.ports["o1"],
             cross_section=xs,
         )
-        _ = route
 
         gc_in = c << gf.components.grating_coupler_elliptical_trenches(cross_section=xs)
         gc_in.drotate(180)
