@@ -8,6 +8,6 @@ Nothing owned by Colorado Startups is reserved. You owe nobody credit except whe
 | --- | --- | --- | --- |
 | `04_tools/voice_lint.py` | Apache 2.0 | Vendored from `SoulCraft-Org/git-crafter` (now `SoulCraft-Org/bastion`) at commit `9609005b5b5dc3f3aa297ed7a192174637d59935` | Keep `LICENSES/Apache-2.0.txt` and `LICENSES/NOTICE-git-crafter.txt` with it |
 | `CODE_OF_CONDUCT.md` | CC BY-SA 4.0 | Adapted from Contributor Covenant 3.0 | Keep Contributor Covenant attribution and share adaptations alike |
-| `viewer/vendor/three.module.min.js` (added with the 3D viewer) | MIT | Vendored locally so the browser 3D explorer runs with zero external CDN requests | Keep `LICENSES/MIT-threejs.txt` with it |
+| `viewer/vendor/three.module.min.js` | MIT | Vendored locally (Three.js `0.170.0`) so the browser 3D explorer runs with zero external CDN requests | Keep `LICENSES/MIT-threejs.txt` with it |
 
 Full license texts live in `LICENSE` and `LICENSES/`.
