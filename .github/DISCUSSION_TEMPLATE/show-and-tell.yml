@@ -1,0 +1,9 @@
+title: "[Showcase] "
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What You Built (3D, CAD, Photonic IC, or Simulation)
+      description: Share screenshots, links, tools used (Blender, build123d, gdsfactory, Meep, TRELLIS.2, Hunyuan3D), and CC0 compatibility.
+    validations:
+      required: true
