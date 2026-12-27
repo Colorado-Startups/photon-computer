@@ -1,7 +1,7 @@
 # CH-04: Dust-Tolerant Blind-Mate Expanded-Beam Optical Bus
 
 ## Problem Statement
-Standard single-mode fiber ferrules require sub-micron alignment and hate dust. A consumer Personal Computer, swappable Workstation blade, interlocking vertical **Stack**, or hot-plug **Rack** cannot ask users to clean and splice delicate glass fibers every time they upgrade a core.
+Standard single-mode fiber ferrules require sub-micron alignment and hate dust. A consumer Personal Computer, interlocking vertical **Stack**, or hot-plug **Rack** cannot ask users to clean and splice delicate glass fibers every time they upgrade a core.
 
 ## Current State
 Clock 2. Major switch vendors roadmapped co-packaged optics chassis with blind-mate optical backplane connectors for 2026 deployments. Expanding the optical beam diameter with microlenses relaxes lateral misalignment and dust sensitivity at the cost of higher coupling optics complexity.

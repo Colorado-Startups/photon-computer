@@ -21,16 +21,9 @@ const FORM_META = {
     camElev: 0.42,
     camAzim: 0.72,
   },
-  workstation: {
-    label: "Workstation · 8 to 16 Crystal Blades · 75 to 180 W goal",
-    clock: "Clock 2/3 Trajectory",
-    camRadius: 7.4,
-    camElev: 0.36,
-    camAzim: 0.78,
-  },
   stack: {
-    label: "Stack · Interlocking Vertical Optical Tower · Zero Patch Cables",
-    clock: "Clock 3 Horizon Concept",
+    label: "Stack · 4 to 64 Cores · 1-Tier Desk to Vertical Tower",
+    clock: "Clock 2/3 -> Horizon Tower",
     camRadius: 8.2,
     camElev: 0.32,
     camAzim: 0.85,
@@ -288,50 +281,6 @@ function buildPersonal() {
   addPulse(new THREE.Vector3(-0.75, -0.25, 0.1), new THREE.Vector3(0.75, -0.25, -0.9), PALETTE.violet, 0.68, 0.4);
 }
 
-function buildWorkstation() {
-  const base = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.18, 3.3), makeNavyMat());
-  base.position.set(0, -1.42, 0);
-  rootGroup.add(tagPart(base, "reliability", new THREE.Vector3(0, -0.9, 0)));
-
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.16, 3.3), makeNavyMat());
-  top.position.set(0, 1.48, 0);
-  rootGroup.add(tagPart(top, "reliability", new THREE.Vector3(0, 1.1, 0)));
-
-  const backplane = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.9, 0.2), makeNavyMat());
-  backplane.position.set(0, 0.03, -1.55);
-  rootGroup.add(tagPart(backplane, "bus", new THREE.Vector3(0, 0, -1.2)));
-
-  for (let i = 0; i < 8; i++) {
-    const x = -0.82 + i * 0.235;
-    const accent = i % 2 === 0 ? PALETTE.violet : PALETTE.alpenglow;
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.2, 2.25), makeCrystalMat(accent, 0.4));
-    blade.position.set(x, 0.02, 0.05);
-    rootGroup.add(tagPart(blade, "die", new THREE.Vector3((i - 3.5) * 0.18, 0.2, 0.75)));
-
-    addPulse(
-      new THREE.Vector3(x, -0.85, 1.0),
-      new THREE.Vector3(x, 0.85, -1.45),
-      accent,
-      0.5 + (i % 3) * 0.12,
-      i * 0.11
-    );
-  }
-
-  const combBar = new THREE.Mesh(
-    new THREE.BoxGeometry(2.0, 0.22, 0.35),
-    new THREE.MeshStandardMaterial({ color: PALETTE.alpenglow, emissive: PALETTE.alpenglow, emissiveIntensity: 0.55 })
-  );
-  combBar.position.set(0, -1.12, -1.25);
-  rootGroup.add(tagPart(combBar, "comb", new THREE.Vector3(0, -0.65, -0.95)));
-
-  const memRail = new THREE.Mesh(
-    new THREE.BoxGeometry(1.9, 0.28, 0.38),
-    new THREE.MeshStandardMaterial({ color: PALETTE.gold, emissive: PALETTE.gold, emissiveIntensity: 0.32 })
-  );
-  memRail.position.set(0, 1.15, 0.95);
-  rootGroup.add(tagPart(memRail, "memory", new THREE.Vector3(0, 0.7, 1.0)));
-}
-
 function buildStack() {
   const tiers = 3;
   for (let t = 0; t < tiers; t++) {
@@ -452,7 +401,6 @@ function buildForm(formKey) {
   currentForm = formKey;
   clearGroup(rootGroup);
   if (formKey === "personal") buildPersonal();
-  else if (formKey === "workstation") buildWorkstation();
   else if (formKey === "stack") buildStack();
   else buildRack();
 

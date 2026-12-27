@@ -16,14 +16,13 @@ flowchart TB
   end
 
   CORE --> F1["Personal Computer<br/>1 to 2 cores · sub-15 W goal"]
-  CORE --> F2["Workstation<br/>8 to 16 cores · crystal blade bay"]
-  CORE --> F3["Stack<br/>Modular interlocking optical tower"]
+  CORE --> F3["Stack<br/>Modular optical tower · 1-tier desk to cluster"]
   CORE --> F4["Rack<br/>128+ cores · zero-water dry cooling"]
 ```
 
 ## The shared building block: Photon Core
 
-Every form factor plugs into the same open mechanical and optical cartridge interface. Upgrading a community-designed chiplet or memory crystal upgrades all four machines at once.
+Every form factor plugs into the same open mechanical and optical cartridge interface. Upgrading a community-designed chiplet or memory crystal upgrades all three machines at once.
 
 | Subsystem | Role | Clock 1/2 Baseline (2026) | Clock 3 Horizon Goal (2031 to 2046) | Related Challenge |
 | --- | --- | --- | --- | --- |
@@ -34,25 +33,21 @@ Every form factor plugs into the same open mechanical and optical cartridge inte
 | **Blind-mate optical bus** | Connects blades and stacked modules without manual fiber splicing | First-generation CPO blind-mate chassis connectors (2026) | Dust-tolerant expanded-beam multi-terabit cartridge and vertical Stack bus | `CH-04` |
 | **Compiler and host control** | Schedules workloads across photonic cores and electronic control | Custom lab drivers | Open optical graph IR and portable photonic ISA | `CH-07` |
 
-## Four form factors
+## Three form factors
 
 All power, thermal, and core-count figures below are **community design goals**, not shipping products.
 
 | Form Factor | Core Count (Goal) | Power Envelope (Goal) | Cooling Strategy (Goal) | Primary Use Case |
 | --- | --- | --- | --- | --- |
 | **Personal Computer** | 1 to 2 Photon Cores | Under `15 W` wall-plug | Silent passive anodized fins | Local personal AI, coding, 3D creativity, private edge compute |
-| **Workstation** | 8 to 16 Photon Cores | `75 W` to `180 W` | Quiet low-RPM dry airflow | Frontier local models, physics simulation, chip/CAD design, labs |
-| **Stack** | 4 to 64 Cores across interlocking blocks | `120 W` to `800 W` | Integrated vertical chimney + dry fins | Modular studio or university lab cluster; snap on new tiers vertically with zero patch cables |
+| **Stack** | 4 to 64 Cores across 1+ interlocking blocks | `75 W` to `800 W` | Integrated vertical chimney + dry fins | Single-tier creator/lab workstation scaling vertically into a modular optical cluster with zero patch cables |
 | **Rack** | 128+ Photon Cores per 2U/4U sled group | Fraction of equivalent copper/GPU racks (target goal) | Zero-water dry ambient cooling | Data centers paired with Front Range solar and clean power (`NLR`, formerly `NREL`) |
 
 ### Personal Computer (desk cube)
 A quiet, compact desk cube built around a single swappable Photon Core bay (with room for a second core). Passive aluminum fins anodized in `#001970` navy frame a clear refractive window showcasing the optical bus.
 
-### Workstation (modular blade chassis)
-An accessible front-loading tower carrying 8 to 16 crystal-framed Photon Core blades on a shared blind-mate optical backplane. Built for researchers, indie studios, and hardware teams running simulation, media generation, and multi-agent workflows locally.
-
 ### Stack (interlocking vertical optical tower)
-The signature community form factor between a Workstation and a Rack. Each block carries alignment dowels and **vertical expanded-beam blind-mate optical pass-throughs** on its top and bottom faces. Adding compute means setting another tier onto the Stack; light travels vertically across tiers with zero external patch cables.
+The signature community form factor between a desk cube and a data center rack. A single Stack tier serves as a front-loading creator or lab workstation carrying crystal-framed Photon Core blades; snapping additional tiers vertically turns it into a modular cluster. Each block carries alignment dowels and **vertical expanded-beam blind-mate optical pass-throughs** on its top and bottom faces, so light travels vertically across tiers with zero external patch cables.
 
 ### Rack (zero-water optical fabric)
 A 19-inch rack architecture using 2U hot-swappable optical sleds wired to a CERN-inspired radiation-hardened, terabit-class optical backplane. Lower resistive heat aims to eliminate evaporative cooling water, matching arid Front Range climates.

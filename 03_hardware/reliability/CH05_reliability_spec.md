@@ -70,8 +70,7 @@ All entries below are **Clock 2/3 design goals**, not shipping hardware specs.
 | Form Factor | Core Count (Goal) | Spare Topology (Goal) | Calibration Trigger (Goal) | Failover Action (Goal) |
 | --- | --- | --- | --- | --- |
 | **Personal Computer** | 1 to 2 cores | Lane-level sparing inside blade | Idle-window pilot check + `DRIFT_TRIM` on parity miss | Disable faulty WDM lane; re-route onto healthy lanes |
-| **Workstation** | 8 to 16 cores | `N + 1` spare Photon Core blade | Continuous pilot tracking + background recal sweep | Drain workload to spare blade; flag bay LED |
-| **Stack** | 4 to 64 cores | `N + 1` per interlocking block | Tier-level blind-mate parity check (`CH-04`) | Bypass degraded tier vertically; hot-swap tier |
+| **Stack** | 4 to 64 cores (1-tier desk to multi-tier cluster) | `N + 1` spare blade / tier bypass | Continuous pilot + tier-level blind-mate parity (`CH-04`) | Drain to spare blade or bypass degraded tier; hot-swap |
 | **Rack** | 128+ cores | `N + 1` sled + redundant comb (`CH-03`) | Continuous telemetry + autonomous drift LUT | Live sled quarantine; zero-downtime optical route shift |
 
 ## Deterministic simulation results (`seed = 20261227`)
