@@ -3,61 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Photon Computer | 3D Explorer</title>
-  <style>
-    :root {
-      --navy: #001970;
-      --ground: #F6F7FB;
-      --card: #FFFFFF;
-      --muted: #545B6B;
-      --alpenglow-deep: #C43C1C;
-      --violet-deep: #5636D6;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--ground);
-      color: var(--navy);
-      min-height: 100vh;
-      display: grid;
-      grid-template-rows: 1fr auto;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 2rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid #D8DFEC;
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 10px 30px rgba(0, 25, 112, 0.08);
-    }
-    h1 { margin: 0 0 0.75rem; font-size: 2rem; }
-    p { line-height: 1.6; color: var(--muted); }
-    a { color: var(--violet-deep); font-weight: 600; }
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-  </style>
+  <title>Photon Computer | Interactive 3D Explorer</title>
+  <meta name="description" content="Explore the open-source Photon Computer architecture across Personal Computer, Workstation, Stack, and Rack form factors.">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main>
-    <div class="card">
-      <h1>Photon Computer</h1>
-      <p>The interactive Three.js 3D Explorer for Personal Computer, Workstation, Stack, and Rack form factors is deploying in the next pull request.</p>
-      <p><a href="https://github.com/Colorado-Startups/photon-computer">Explore the GitHub repository</a></p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest" aria-hidden="true"></div>
+      <div>
+        <h1>Photon Computer</h1>
+        <p class="subtitle">Open-source 3D vision · Build with light</p>
+      </div>
     </div>
+
+    <nav class="form-switcher" aria-label="Form factor selector" role="tablist">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-form="personal">Personal Computer</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-form="workstation">Workstation</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-form="stack">Stack</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-form="rack">Rack</button>
+    </nav>
+
+    <div class="top-links">
+      <a href="https://github.com/Colorado-Startups/photon-computer" class="link-btn">GitHub</a>
+      <a href="https://github.com/Colorado-Startups/photon-computer/wiki" class="link-btn">Wiki</a>
+      <a href="https://github.com/Colorado-Startups/photon-computer/discussions" class="link-btn accent">Join</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewport-wrap" aria-label="Interactive 3D photonic computer viewport">
+      <canvas id="scene-canvas" tabindex="0" aria-label="3D model canvas. Drag to rotate, scroll to zoom, or click subsystems below."></canvas>
+
+      <div class="hud-top">
+        <span id="form-badge" class="badge">Personal Computer · 1 to 2 Cores · sub-15 W goal</span>
+        <span id="clock-badge" class="badge badge-clock">Clock 3 Horizon Concept</span>
+      </div>
+
+      <div class="controls-bar" role="region" aria-label="3D viewer controls">
+        <label class="slider-group" for="explode-range">
+          <span>Explode</span>
+          <input id="explode-range" type="range" min="0" max="100" value="18" aria-label="Exploded assembly amount">
+          <span id="explode-value" class="mono">18%</span>
+        </label>
+        <button type="button" id="toggle-pulses" class="ctrl-btn" aria-pressed="true">Pulses: On</button>
+        <button type="button" id="reset-camera" class="ctrl-btn">Reset view</button>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Subsystems and open engineering challenges">
+      <section class="panel">
+        <h2>Click a subsystem</h2>
+        <p class="hint">Highlight any layer inside the 3D Photon Core to inspect its status and open challenge.</p>
+        <div id="subsystem-list" class="sub-list"></div>
+      </section>
+
+      <section class="panel detail-panel" id="detail-panel" aria-live="polite">
+        <p class="eyebrow" id="detail-clock">Clock 1 / 2 / 3</p>
+        <h2 id="detail-title">Modular Photon Core</h2>
+        <p id="detail-body">Every form factor shares the same open crystal-and-navy optical cartridge. Select a form factor above or click a subsystem to explore what works today versus what we are solving next.</p>
+        <dl class="metrics" id="detail-metrics">
+          <div><dt>Envelope goal</dt><dd id="detail-goal">120 x 65 x 14 mm blade</dd></div>
+          <div><dt>Challenge</dt><dd id="detail-challenge">CH-01 to CH-10</dd></div>
+        </dl>
+        <a id="detail-link" class="detail-cta" href="https://github.com/Colorado-Startups/photon-computer/tree/main/02_challenges">View challenge spec</a>
+      </section>
+    </aside>
   </main>
-  <footer>
+
+  <footer class="footer">
     <div>a Colorado Startups project</div>
     <div>A joint effort with Colorado Compute</div>
   </footer>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
