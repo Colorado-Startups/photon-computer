@@ -1,26 +1,43 @@
 # Tasks
 
-*Canonical work ledger for Photon Computer. Features and improvements live as mini-plan cards on the public Org Project Board (`Ideas`, `Next`, `Doing`, `Done`). Bounded bugs, errors, and quick fixes live in GitHub Issues (off-board). Lifecycle: [`task_protocol.md`](task_protocol.md).*
+*Canonical work ledger for Photon Computer. Features and improvements live as mini-plan cards on [Project Board #65 ("Photon Computer")](https://github.com/orgs/Colorado-Startups/projects/65) (`Ideas`, `Next`, `Doing`, `Done`). Bounded bugs, errors, and quick fixes live in [GitHub Issues](https://github.com/Colorado-Startups/photon-computer/issues) (off-board). Lifecycle: [`task_protocol.md`](task_protocol.md).*
 
 ```mermaid
 flowchart LR
-  BOARD["Org Project Board<br/>Feature & improvement mini-plans"] --> PR["Branch + Signed Commit<br/>CI + Pinned-SHA Review"]
-  ISSUES["GitHub Issues (Off-Board)<br/>Bugs · Fact checks · Quick fixes"] --> PR
-  PR --> DONE["Merged to main<br/>Pages + Wiki auto-publish"]
+  BOARD["Project Board #65<br/>12 mini-plan cards"] --> PR["Branch + Signed Commit<br/>CI + Pinned-SHA Review"]
+  ISSUES["GitHub Issues (Off-Board)<br/>#9-#12 bounded quick fixes"] --> PR
+  PR --> DONE["Merged to main<br/>Pages + Wiki mirror"]
 ```
 
-## Active waves
+## Active queue ([Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65))
 
-| Wave | Scope | Status |
+- **1 Done (`P0`):** Foundation, Governance, CC0 1.0 Licensing, Bastion CI & 3D Viewer Launch
+- **4 Next (`P1`):** Photon Core v0.2 PIC Cell, Four-Form-Factor CAD Pack, Extreme Reliability Spec (`CH-05`), Blind-Mate Expanded-Beam Standard (`CH-04`)
+- **2 Next (`P2`):** Open Photonic Memory Testbed (`CH-01`), Chip-Scale Comb & Sub-15 W Personal Budget (`CH-03` & `CH-09`)
+- **5 Ideas (`P2`/`P3`):** Picowatt Nonlinearity FDTD (`CH-02`), Zero-Water Athermal Packaging (`CH-06`), Photonic Compiler IR (`CH-07`), Hero 3D Concept Pack (open tools; Meshy deferred), Reusable 6-Region Template
+
+## Open bounded issues (off-board)
+
+| Issue | Scope | Labels |
 | --- | --- | --- |
-| **PR #1** | Foundation, CC0 1.0 licensing, Bastion CI, hooks, integrity gate, minimal Pages entry | In progress |
-| **PR #2** | Vision architecture (4 form factors), Three Clocks, global research atlas, sci-fi archive, 10 challenges | Queued |
-| **PR #3** | Starter `gdsfactory`, `build123d`, `pymeep`, and Blender scripts + `cloud-test.json` wiring | Queued |
-| **PR #4** | Vendored Three.js interactive 3D explorer + visual `wiki/` mirror | Queued |
-| **Post-launch** | Org Project Board (12 mini-plan cards), 4 Discussions, bounded starter Issues, Photon Mountain cross-link | Queued |
+| [#9](https://github.com/Colorado-Startups/photon-computer/issues/9) | Cloud CI smoke test for `gdsfactory` GDSII/GLB export | `tooling`, `photonic-ic`, `good first issue`, `P2` |
+| [#10](https://github.com/Colorado-Startups/photon-computer/issues/10) | Cloud CI smoke test for `build123d` STEP/STL export | `tooling`, `mechanical-cad`, `good first issue`, `P2` |
+| [#11](https://github.com/Colorado-Startups/photon-computer/issues/11) | Re-verify 2027 status of QPICs Arvada fab & NIST/JILA microcombs | `fact-correction`, `good first issue`, `P2` |
+| [#12](https://github.com/Colorado-Startups/photon-computer/issues/12) | Automated WCAG 2.2 AA & zero-console-error check in `pages.yml` | `viewer`, `accessibility`, `tooling`, `P2` |
+
+## Seeded GitHub Discussions
+
+- [#5 Announcements](https://github.com/Colorado-Startups/photon-computer/discussions/5): Welcome to Photon Computer
+- [#6 Ideas](https://github.com/Colorado-Startups/photon-computer/discussions/6): Architecture & 4 Form Factors
+- [#7 Q&A](https://github.com/Colorado-Startups/photon-computer/discussions/7): Global Research Watch
+- [#8 Show and tell](https://github.com/Colorado-Startups/photon-computer/discussions/8): 3D Vision, CAD, Photonic Chips & Sci-Fi Concepts
 
 ## Done ledger
 
 | Date | Milestone | Outcome |
 | --- | --- | --- |
-| `2026-12-27` | Repository created | Public `Colorado-Startups/photon-computer` initialized with topics, labels, Discussions, Wiki, Projects, Pages (`workflow`), and squash-only merge settings |
+| `2026-12-27` | Repository, CI & Ruleset (`PR #1`) | Public `Colorado-Startups/photon-computer` initialized; Bastion CI + ruleset `#30636279` (`ci / ci-ok`, `voice-check`, `secret scan`, `DCO`) active |
+| `2026-12-27` | Vision & 10 Challenges (`PR #2`) | Shipped `01_vision/` (4 form factors, Three Clocks, global research atlas, sci-fi archive) and `02_challenges/CH-01..CH-10` |
+| `2026-12-27` | Hardware & 3D Starters (`PR #3`) | Shipped `gdsfactory`, `build123d`, `pymeep`, Blender starters, `provenance.json`, and `cloud-test.json` wiring |
+| `2026-12-27` | 3D Explorer & Wiki (`PR #4`) | Shipped vendored MIT Three.js `0.170.0` explorer in `viewer/` and 7 visual pages in `wiki/` |
+| `2026-12-27` | Board #65, Discussions & Issues | Published public Project Board #65 (12 cards), Discussions `#5`-`#8`, and bounded Issues `#9`-`#12` |

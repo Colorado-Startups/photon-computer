@@ -2,7 +2,7 @@
 
 **One modular optical cartridge (`Photon Core`) scaling from a silent desk cube to a zero-water data center rack.**
 
-This specification defines the community reference architecture for `Colorado-Startups/photon-computer`. Target numbers below are **horizon design goals** (Clock 3, 2031 to 2046) unless attributed to a published 2026 source in [`research_atlas.md`](research_atlas.md).
+This specification defines the community reference architecture for `Colorado-Startups/photon-computer`. Target numbers below are **horizon design goals** (Clock 3, 2031 to 2046) unless attributed to a published 2024 to 2026 source in [`research_atlas.md`](research_atlas.md).
 
 ```mermaid
 flowchart TB

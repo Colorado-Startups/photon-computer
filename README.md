@@ -18,7 +18,7 @@ flowchart TB
 | Surface | Link | What lives there |
 | --- | --- | --- |
 | **Interactive 3D Explorer** | [colorado-startups.github.io/photon-computer](https://colorado-startups.github.io/photon-computer/) | Orbit, explode, and switch between Personal Computer, Workstation, Stack, and Rack in your browser |
-| **Project Board** | [Colorado-Startups Projects](https://github.com/orgs/Colorado-Startups/projects) | Session-sized mini-plans for features and improvements (`Ideas`, `Next`, `Doing`, `Done`) |
+| **Project Board** | [Project #65 ("Photon Computer")](https://github.com/orgs/Colorado-Startups/projects/65) | Session-sized mini-plans for features and improvements (`Ideas`, `Next`, `Doing`, `Done`) |
 | **GitHub Discussions** | [Discussions](https://github.com/Colorado-Startups/photon-computer/discussions) | Architecture debates, global research watch, Q&A, and 3D/CAD showcase |
 | **GitHub Issues** | [Issues](https://github.com/Colorado-Startups/photon-computer/issues) | Bounded bugs, fact corrections, and quick fixes |
 | **Wiki** | [Wiki](https://github.com/Colorado-Startups/photon-computer/wiki) | Visual onboarding, research atlas, and architecture guide |
