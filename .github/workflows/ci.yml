@@ -21,6 +21,11 @@ jobs:
         python3 04_tools/voice_lint.py --self-test
         python3 04_tools/check_repo_integrity.py --self-test
         python3 04_tools/check_repo_integrity.py
+        python3 -m py_compile 03_hardware/photonic_ic/photon_core_cell.py 03_hardware/mechanical_cad/photon_chassis.py 03_hardware/simulation/waveguide_fdtd_starter.py 05_3d_vision/blender/generate_photon_scenes.py
+        python3 03_hardware/photonic_ic/photon_core_cell.py --dry-run
+        python3 03_hardware/mechanical_cad/photon_chassis.py --dry-run
+        python3 03_hardware/simulation/waveguide_fdtd_starter.py --dry-run
+        python3 05_3d_vision/blender/generate_photon_scenes.py --dry-run
         bash .claude/hooks/pm-check-voice.sh --self-test
         bash .claude/hooks/pm-guard-bypass.sh --self-test
         bash .githooks/pre-commit --self-test

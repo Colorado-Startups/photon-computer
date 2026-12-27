@@ -3,10 +3,15 @@
   "version": 1,
   "scripts": {
     "selftests": {
-      "$comment": "All six deterministic gate self-tests in ci.yml order.",
+      "$comment": "All six deterministic gate self-tests plus hardware dry-runs.",
       "before": [
         ["python3", "04_tools/voice_lint.py", "--self-test"],
         ["python3", "04_tools/check_repo_integrity.py", "--self-test"],
+        ["python3", "04_tools/check_repo_integrity.py"],
+        ["python3", "03_hardware/photonic_ic/photon_core_cell.py", "--dry-run"],
+        ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--dry-run"],
+        ["python3", "03_hardware/simulation/waveguide_fdtd_starter.py", "--dry-run"],
+        ["python3", "05_3d_vision/blender/generate_photon_scenes.py", "--dry-run"],
         ["bash", ".claude/hooks/pm-check-voice.sh", "--self-test"],
         ["bash", ".claude/hooks/pm-guard-bypass.sh", "--self-test"]
       ],
@@ -15,6 +20,25 @@
     "integrity": {
       "$comment": "Check required files, challenge headers, provenance schema, and #001970 navy ink floor.",
       "run": ["python3", "04_tools/check_repo_integrity.py"]
+    },
+    "dryrun-hardware": {
+      "$comment": "Compile and validate parameters across all photonic, CAD, FDTD, and Blender starter scripts.",
+      "before": [
+        ["python3", "-m", "py_compile", "03_hardware/photonic_ic/photon_core_cell.py", "03_hardware/mechanical_cad/photon_chassis.py", "03_hardware/simulation/waveguide_fdtd_starter.py", "05_3d_vision/blender/generate_photon_scenes.py"]
+      ],
+      "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--dry-run"]
+    },
+    "build-pic": {
+      "$comment": "Cloud gdsfactory GDSII + GLB build.",
+      "before": [["pip", "install", "--quiet", "gdsfactory"]],
+      "run": ["python3", "03_hardware/photonic_ic/photon_core_cell.py", "--out", "build/pic"],
+      "artifacts": ["build/pic/*"]
+    },
+    "build-cad": {
+      "$comment": "Cloud build123d STEP + STL build.",
+      "before": [["pip", "install", "--quiet", "build123d"]],
+      "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--out", "build/cad"],
+      "artifacts": ["build/cad/*"]
     }
   }
 }
