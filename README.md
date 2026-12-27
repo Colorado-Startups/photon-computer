@@ -1,6 +1,6 @@
 # Photon Computer
 
-**An open-source community project from Photon Mountain designing the next generation of light-based computing across Personal Computer, Workstation, Stack, and Rack form factors.**
+**An open-source community project from Photon Mountain designing the next generation of light-based computing across Personal, Stack, and Rack form factors.**
 
 Photon Computer invites physicists, photonic IC designers, mechanical engineers, 3D artists, compiler builders, and curious peers to design a computer powered by light: massive data throughput, extreme speed, extreme reliability, and a fraction of today's energy and cooling water.
 
@@ -8,8 +8,7 @@ Photon Computer invites physicists, photonic IC designers, mechanical engineers,
 flowchart TB
   CORE["Modular Photon Core (Shared Open Spec)<br/>Comb Laser + Optical Clock | TFLN/SiN Compute Die | Optical Memory | Blind-Mate Optical Bus"]
   CORE --> PC["Personal Computer<br/>Silent desk cube<br/>1 to 2 cores · sub-15 W goal"]
-  CORE --> WS["Workstation<br/>Modular crystal blades<br/>8 to 16 cores · local AI & sim"]
-  CORE --> ST["Stack<br/>Interlocking optical tower<br/>Vertical blind-mate light buses"]
+  CORE --> ST["Stack<br/>Modular optical tower<br/>4 to 64 cores · 1-tier desk to vertical tower"]
   CORE --> RK["Rack<br/>Zero-water dry cooling<br/>128+ cores · all-optical fabric"]
 ```
 
@@ -17,7 +16,7 @@ flowchart TB
 
 | Surface | Link | What lives there |
 | --- | --- | --- |
-| **Interactive 3D Explorer** | [colorado-startups.github.io/photon-computer](https://colorado-startups.github.io/photon-computer/) | Orbit, explode, and switch between Personal Computer, Workstation, Stack, and Rack in your browser |
+| **Interactive 3D Explorer** | [colorado-startups.github.io/photon-computer](https://colorado-startups.github.io/photon-computer/) | Orbit, explode, and switch between Personal, Stack, and Rack in your browser |
 | **Project Board** | [Project #65 ("Photon Computer")](https://github.com/orgs/Colorado-Startups/projects/65) | Session-sized mini-plans for features and improvements (`Ideas`, `Next`, `Doing`, `Done`) |
 | **GitHub Discussions** | [Discussions](https://github.com/Colorado-Startups/photon-computer/discussions) | Architecture debates, global research watch, Q&A, and 3D/CAD showcase |
 | **GitHub Issues** | [Issues](https://github.com/Colorado-Startups/photon-computer/issues) | Bounded bugs, fact corrections, and quick fixes |
@@ -40,7 +39,7 @@ We keep what operates today strictly separate from what is piloting now and what
 | --- | --- |
 | **Physicists and optical researchers** | `01_vision/research_atlas.md` and `02_challenges/` |
 | **Photonic IC designers** | `03_hardware/photonic_ic/` (`gdsfactory` WDM MZI + microring starter) |
-| **Mechanical CAD engineers** | `03_hardware/mechanical_cad/` (`build123d` Photon Core + 4 enclosures) |
+| **Mechanical CAD engineers** | `03_hardware/mechanical_cad/` (`build123d` Photon Core + 3 enclosures) |
 | **3D artists and WebGL builders** | `05_3d_vision/` and `viewer/` (Blender, Three.js, open-weight 3D) |
 | **Reliability and compiler engineers** | `02_challenges/CH-05_reliability_and_precision.md` and `CH-07_photonic_compiler_isa.md` |
 | **Sci-fi and systems thinkers** | `01_vision/scifi_inspirations.md` and Discussions |

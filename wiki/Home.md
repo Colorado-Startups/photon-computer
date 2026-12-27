@@ -1,10 +1,10 @@
 # Photon Computer Wiki
 
-**Open-source, community-built light computing across Personal Computer, Workstation, Stack, and Rack form factors.**
+**Open-source, community-built light computing across Personal, Stack, and Rack form factors.**
 
 ```mermaid
 flowchart LR
-  V["Interactive 3D Explorer<br/>colorado-startups.github.io/photon-computer"] --> A["Architecture & Form Factors<br/>Personal · Workstation · Stack · Rack"]
+  V["Interactive 3D Explorer<br/>colorado-startups.github.io/photon-computer"] --> A["Architecture & Form Factors<br/>Personal · Stack · Rack"]
   A --> C["Grand Challenges<br/>CH-01 to CH-10"]
   C --> H["Open Hardware & 3D<br/>gdsfactory · build123d · pymeep · Blender"]
   H --> T["Global Research Atlas<br/>NIST · JILA · QPICs · CERN · MIT · NTT"]
@@ -14,7 +14,7 @@ flowchart LR
 
 | Surface | Purpose |
 | --- | --- |
-| [Architecture and Form Factors](Architecture-and-Form-Factors) | Modular Photon Core blade, 4 form factors, and reliability layers |
+| [Architecture and Form Factors](Architecture-and-Form-Factors) | Modular Photon Core blade, 3 form factors, and reliability layers |
 | [Global Research Atlas](Global-Research-Atlas) | Verified labs, breakthroughs, and Three-Clock status (`2026-12-27`) |
 | [Grand Challenges](Grand-Challenges) | Ten open physics and engineering walls (`CH-01` to `CH-10`) |
 | [3D and CAD Pipeline](3D-and-CAD-Pipeline) | Blender, `build123d`, `gdsfactory`, `pymeep`, Three.js, and provenance |

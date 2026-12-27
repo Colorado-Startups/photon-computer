@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Parametric mechanical CAD starter for Photon Computer (build123d).
 
-Defines the shared modular Photon Core crystal blade and all four form-factor
-enclosures: Personal Computer, Workstation, Stack (with vertical blind-mate
-alignment dowels), and 2U Zero-Water Optical Rack sled.
+Defines the shared modular Photon Core crystal blade and all three form-factor
+enclosures: Personal Computer, Stack (with vertical blind-mate alignment
+dowels), and 2U Zero-Water Optical Rack sled.
 
 All dimensions are millimeters and represent community v0.1 design goals.
 
@@ -47,7 +47,6 @@ CORE_BLADE = FormFactorDims(
 
 FORM_FACTORS: tuple[FormFactorDims, ...] = (
     FormFactorDims("personal_cube", 160.0, 160.0, 160.0, 4.0, 2, passive_fin_count=16),
-    FormFactorDims("workstation", 220.0, 420.0, 440.0, 4.0, 16, passive_fin_count=24),
     FormFactorDims("stack_block", 240.0, 240.0, 96.0, 4.0, 8, passive_fin_count=12, vertical_alignment_pins=4),
     FormFactorDims("rack_2u_sled", 482.6, 600.0, 88.9, 3.0, 32, passive_fin_count=30),
 )

@@ -15,7 +15,7 @@ flowchart LR
 | --- | --- | --- |
 | **Physics and metrology** | `01_vision/`, `02_challenges/` | Verify lab breakthroughs, sharpen equations, add citations with dates |
 | **Photonic IC design** | `03_hardware/photonic_ic/` | Improve `gdsfactory` cells, waveguide routing, couplers, and PDK compatibility |
-| **Mechanical CAD** | `03_hardware/mechanical_cad/` | Refine `build123d` Photon Core blade, Personal, Workstation, Stack, and Rack enclosures |
+| **Mechanical CAD** | `03_hardware/mechanical_cad/` | Refine `build123d` Photon Core blade, Personal, Stack, and Rack enclosures |
 | **Optical simulation** | `03_hardware/simulation/` | Extend `pymeep` FDTD scripts for loss, crosstalk, and dispersion checks |
 | **3D vision and web viewer** | `05_3d_vision/`, `viewer/` | Blender procedural optics, open-weight 3D assets (`PROVENANCE` required), Three.js explorer UX and accessibility |
 | **Fact checks and tooling** | `04_tools/`, `.github/` | Catch stale claims, improve CI checks, tighten provenance validation |

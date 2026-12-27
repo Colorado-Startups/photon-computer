@@ -12,7 +12,7 @@ flowchart LR
 ## Active queue ([Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65))
 
 - **2 Done (`P0`/`P1`):** Foundation Launch; Extreme Reliability Spec (`CH-05`)
-- **3 Next (`P1`):** Photon Core v0.2 PIC Cell, Four-Form-Factor CAD Pack, Blind-Mate Expanded-Beam Standard (`CH-04`)
+- **3 Next (`P1`):** Photon Core v0.2 PIC Cell, Three-Tier CAD Pack, Blind-Mate Expanded-Beam Standard (`CH-04`)
 - **2 Next (`P2`):** Open Photonic Memory Testbed (`CH-01`), Chip-Scale Comb & Sub-15 W Personal Budget (`CH-03` & `CH-09`)
 - **5 Ideas (`P2`/`P3`):** Picowatt Nonlinearity FDTD (`CH-02`), Zero-Water Athermal Packaging (`CH-06`), Photonic Compiler IR (`CH-07`), Hero 3D Concept Pack (open tools; Meshy deferred), Reusable 6-Region Template
 
@@ -41,3 +41,4 @@ flowchart LR
 | `2026-12-27` | Board #65, Discussions & Issues | Published public Project Board #65 (12 cards), Discussions `#5`-`#8`, and bounded Issues `#9`-`#12` |
 | `2026-12-27` | Wiki Mirror & Cloud PIC/CAD Pins (`PR #14`, Issues `#9`-`#10`) | Bootstrapped GitHub Wiki and ran `wiki.yml` (`52135070336`); pinned `gdsfactory==9.45.0` (`52135710405`, GDS+GLB, 0 overlaps) and `build123d==0.14.0` (`52135714155`, 10 STEP/STL files) |
 | `2026-12-27` | CH-05 Reliability Spec v0.1 | Shipped `03_hardware/reliability/CH05_reliability_spec.md`, deterministic stdlib simulator (`bit_sliced_error_sim.py`), CI wiring, and `sim-reliability` cloud sweep |
+| `2026-12-27` | Three-Tier Form-Factor Refactor | Standardized on 3 tiers (`Personal`, `Stack`, `Rack`), merging Workstation into a 1-tier `Stack` across docs, CAD, Blender, Three.js viewer, and Wiki |

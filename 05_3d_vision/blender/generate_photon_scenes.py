@@ -3,8 +3,8 @@
 
 Builds procedural anodized-navy (#001970, sRGB converted to linear RGB) open-frame
 assemblies and refractive crystal blades with Alpenglow (#FF5A36), Laser Violet
-(#7B5CFF), and Gold (#F2B233) optical paths for Personal Computer, Workstation,
-Stack, and Rack form factors.
+(#7B5CFF), and Gold (#F2B233) optical paths for Personal Computer, Stack, and
+Rack form factors.
 
 Run stdlib validation (CI default):
   python3 05_3d_vision/blender/generate_photon_scenes.py --dry-run
@@ -31,7 +31,6 @@ PALETTE = {
 # (scale_xyz_meters, blade_count, blade_thickness_meters)
 SCENE_SPECS: dict[str, tuple[tuple[float, float, float], int, float]] = {
     "personal_cube": ((0.16, 0.16, 0.16), 2, 0.012),
-    "workstation": ((0.22, 0.42, 0.44), 8, 0.012),
     "stack_block": ((0.24, 0.24, 0.096), 4, 0.008),
     "rack_2u_sled": ((0.4826, 0.60, 0.0889), 4, 0.006),
 }
