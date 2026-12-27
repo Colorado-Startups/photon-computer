@@ -19,6 +19,8 @@ flowchart LR
 | [Grand Challenges](Grand-Challenges) | Ten open physics and engineering walls (`CH-01` to `CH-10`) |
 | [3D and CAD Pipeline](3D-and-CAD-Pipeline) | Blender, `build123d`, `gdsfactory`, `pymeep`, Three.js, and provenance |
 | [How to Contribute](How-to-Contribute) | Project Board Cards vs Issues vs Discussions, DCO, CC0 1.0 |
+| [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65) | 12 session-sized feature and improvement mini-plans |
+| [Discussions](https://github.com/Colorado-Startups/photon-computer/discussions) | Welcome (`#5`), Form Factors (`#6`), Research Watch (`#7`), 3D Showcase (`#8`) |
 | [Live 3D Explorer](https://colorado-startups.github.io/photon-computer/) | Browser explorer with form-factor switcher and exploded view |
 
 ---

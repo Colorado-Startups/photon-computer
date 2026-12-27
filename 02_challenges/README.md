@@ -19,7 +19,7 @@ flowchart LR
 | [`CH-01`](CH-01_optical_ram.md) | Non-volatile all-optical memory (optical RAM) | Clock 3 | Physics / Materials |
 | [`CH-02`](CH-02_picowatt_nonlinearity.md) | Picowatt all-optical nonlinearity and logic gates | Clock 3 | Physics / Nonlinear Optics |
 | [`CH-03`](CH-03_chip_scale_comb_source.md) | Room-temperature pluggable frequency-comb light engine | Clock 2/3 | Photonics / NIST-JILA inspired |
-| [`CH-04`](CH-04_blind_mate_optical_bus.md) | Dust-tolerant blind-mate expanded-beam optical backplane | Clock 2 | Mechanical CAD / Interconnect |
+| [`CH-04`](CH-04_blind_mate_optical_bus.md) | Dust-tolerant blind-mate expanded-beam optical backplane | Clock 2/3 | Mechanical CAD / Interconnect |
 | [`CH-05`](CH-05_reliability_and_precision.md) | Bit-sliced precision, error control, and fault tolerance | Clock 2/3 | Reliability / Architecture |
 | [`CH-06`](CH-06_athermal_zero_water_stability.md) | Zero-water athermal waveguide stability | Clock 2/3 | Thermal / Materials |
 | [`CH-07`](CH-07_photonic_compiler_isa.md) | Open photonic compiler, optical graph IR, and ISA | Clock 2/3 | Software / Systems |
