@@ -15,6 +15,7 @@ Run full GDSII + GLB build (cloud runner or local gdsfactory env):
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -49,12 +50,16 @@ class PhotonCoreSpec:
         return errs
 
 
-def build_gdsfactory_cell(spec: PhotonCoreSpec, out_dir: Path) -> dict[str, str]:
+def build_gdsfactory_cell(spec: PhotonCoreSpec, out_dir: Path) -> dict[str, object]:
     import gdsfactory as gf  # imported lazily so --dry-run stays stdlib-only
+
+    gf.gpdk.PDK.activate()
+    gf_version = importlib.metadata.version("gdsfactory")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     xs = gf.cross_section.strip(width=spec.waveguide_width_um, layer=spec.layer_core)
     c = gf.Component(spec.name)
+    channel_bounds: list[tuple[float, float]] = []
 
     for idx in range(spec.channels):
         y_off = idx * spec.pitch_y_um
@@ -84,16 +89,50 @@ def build_gdsfactory_cell(spec: PhotonCoreSpec, out_dir: Path) -> dict[str, str]
         gf.routing.route_single(c, port1=gc_in.ports["o1"], port2=mzi.ports["o1"], cross_section=xs)
 
         c.add_port(f"ch{idx}_out", port=ring.ports["o2"])
+        ch_ymin = min(gc_in.dymin, mzi.dymin, ring.dymin)
+        ch_ymax = max(gc_in.dymax, mzi.dymax, ring.dymax)
+        channel_bounds.append((round(float(ch_ymin), 3), round(float(ch_ymax), 3)))
+
+    expected_ports = [f"ch{idx}_out" for idx in range(spec.channels)]
+    missing_ports = [name for name in expected_ports if name not in c.ports]
+    if missing_ports:
+        raise RuntimeError(f"missing expected output ports: {missing_ports}")
+
+    overlaps: list[dict[str, object]] = []
+    for idx in range(len(channel_bounds) - 1):
+        prev_ymin, prev_ymax = channel_bounds[idx]
+        next_ymin, next_ymax = channel_bounds[idx + 1]
+        if prev_ymax >= next_ymin:
+            overlaps.append(
+                {
+                    "channels": [idx, idx + 1],
+                    "prev_y": [prev_ymin, prev_ymax],
+                    "next_y": [next_ymin, next_ymax],
+                    "overlap_um": round(prev_ymax - next_ymin, 3),
+                }
+            )
 
     gds_path = out_dir / f"{spec.name}.gds"
     c.write_gds(gds_path)
+    gds_bytes = gds_path.stat().st_size
+    if gds_bytes <= 0:
+        raise RuntimeError(f"exported GDS file is empty: {gds_path}")
 
-    outputs = {"gds": str(gds_path)}
+    outputs: dict[str, object] = {
+        "gdsfactory_version": gf_version,
+        "gds": str(gds_path),
+        "gds_bytes": gds_bytes,
+        "ports": expected_ports,
+        "channel_y_bounds_um": channel_bounds,
+        "channel_overlaps": overlaps,
+        "overlap_count": len(overlaps),
+    }
     try:
         scene = c.to_3d()
         glb_path = out_dir / f"{spec.name}.glb"
         scene.export(glb_path)
         outputs["glb"] = str(glb_path)
+        outputs["glb_bytes"] = glb_path.stat().st_size
     except Exception as exc:
         outputs["glb_skipped"] = f"{type(exc).__name__}: {exc}"
     return outputs

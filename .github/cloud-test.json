@@ -32,14 +32,14 @@
       "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--dry-run"]
     },
     "build-pic": {
-      "$comment": "Cloud gdsfactory GDSII + GLB build.",
-      "before": [["pip", "install", "--quiet", "gdsfactory"]],
+      "$comment": "Cloud gdsfactory GDSII + GLB build (pinned Python 3.11 version).",
+      "before": [["pip", "install", "--quiet", "gdsfactory==9.45.0"]],
       "run": ["python3", "03_hardware/photonic_ic/photon_core_cell.py", "--out", "build/pic"],
       "artifacts": ["build/pic/*"]
     },
     "build-cad": {
-      "$comment": "Cloud build123d STEP + STL build.",
-      "before": [["pip", "install", "--quiet", "build123d"]],
+      "$comment": "Cloud build123d STEP + STL build (pinned Python 3.11 version).",
+      "before": [["pip", "install", "--quiet", "build123d==0.14.0"]],
       "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--out", "build/cad"],
       "artifacts": ["build/cad/*"]
     }
