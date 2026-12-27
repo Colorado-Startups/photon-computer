@@ -78,30 +78,30 @@ All entries below are **Clock 2/3 design goals**, not shipping hardware specs.
 
 Generated verbatim by `python3 03_hardware/reliability/bit_sliced_error_sim.py --sweep` (`256` random trials per row, `bit_width = 12`, `slice_bits = 1`, `tile_len = 8`, `snr_db = 40.0`, `crosstalk_db = -26.0`, `fab_sigma = 0.004`, `slice_adc_bits = 6`, `direct_adc_bits = 8`, `pilot_suppression = 0.92`, all simulation assumptions).
 
-> **Direct-analog baseline note:** Random uniform zero-mean dot products carry a crest-factor penalty below peak full-scale `[-FS, +FS]`, which combined with an `8`-bit direct ADC and drift places `direct_analog` at `3.18` ENOB even at `0.0 K`.
+> **Direct-analog baseline note:** Random uniform zero-mean dot products carry a crest-factor penalty below peak full-scale `[-FS, +FS]`, which combined with an `8`-bit direct ADC and drift places `direct_analog` at `3.36` ENOB even at `0.0 K`.
 
 | Material | Delta T (K) | Open-Loop Drift (%) | Direct ENOB | Open-Loop ENOB | Pilot Bit-Sliced ENOB | Pilot Rel RMSE | Exact Match (%) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `Si` | 0.0 | +0.00% | 3.18 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `Si` | 0.5 | -7.53% | 2.83 | 9.50 | 12.00 | 0.000000 | 100.0% |
-| `Si` | 1.0 | -15.02% | 2.25 | 3.27 | 12.00 | 0.000000 | 100.0% |
-| `Si` | 2.0 | -29.70% | 1.41 | 1.06 | 12.00 | 0.000000 | 100.0% |
-| `Si` | 5.0 | -68.45% | 0.25 | 0.40 | 12.00 | 0.000035 | 99.2% |
-| `Si` | 10.0 | -99.80% | 0.00 | 0.00 | 4.68 | 0.031820 | 45.7% |
-| `Si3N4` | 0.0 | +0.00% | 3.18 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `Si3N4` | 0.5 | -0.99% | 3.14 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `Si3N4` | 1.0 | -1.99% | 3.14 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `Si3N4` | 2.0 | -3.97% | 3.07 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `Si3N4` | 5.0 | -9.91% | 2.67 | 5.30 | 12.00 | 0.000000 | 100.0% |
-| `Si3N4` | 10.0 | -19.73% | 1.95 | 2.22 | 12.00 | 0.000000 | 100.0% |
-| `athermal_goal` | 0.0 | +0.00% | 3.18 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `athermal_goal` | 0.5 | -0.08% | 3.18 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `athermal_goal` | 1.0 | -0.16% | 3.18 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `athermal_goal` | 2.0 | -0.32% | 3.17 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `athermal_goal` | 5.0 | -0.81% | 3.15 | 12.00 | 12.00 | 0.000000 | 100.0% |
-| `athermal_goal` | 10.0 | -1.62% | 3.15 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `Si` | 0.0 | +0.00% | 3.36 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `Si` | 0.5 | -7.53% | 2.82 | 6.49 | 12.00 | 0.000000 | 100.0% |
+| `Si` | 1.0 | -15.02% | 2.20 | 3.01 | 12.00 | 0.000000 | 100.0% |
+| `Si` | 2.0 | -29.70% | 1.37 | 1.12 | 12.00 | 0.000000 | 100.0% |
+| `Si` | 5.0 | -68.45% | 0.23 | 0.40 | 8.73 | 0.001927 | 99.6% |
+| `Si` | 10.0 | -99.80% | 0.00 | 0.00 | 4.61 | 0.033417 | 39.8% |
+| `Si3N4` | 0.0 | +0.00% | 3.36 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `Si3N4` | 0.5 | -0.99% | 3.32 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `Si3N4` | 1.0 | -1.99% | 3.29 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `Si3N4` | 2.0 | -3.97% | 3.16 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `Si3N4` | 5.0 | -9.91% | 2.61 | 5.87 | 12.00 | 0.000000 | 100.0% |
+| `Si3N4` | 10.0 | -19.73% | 1.89 | 2.17 | 12.00 | 0.000000 | 100.0% |
+| `athermal_goal` | 0.0 | +0.00% | 3.36 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `athermal_goal` | 0.5 | -0.08% | 3.36 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `athermal_goal` | 1.0 | -0.16% | 3.36 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `athermal_goal` | 2.0 | -0.32% | 3.36 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `athermal_goal` | 5.0 | -0.81% | 3.33 | 12.00 | 12.00 | 0.000000 | 100.0% |
+| `athermal_goal` | 10.0 | -1.62% | 3.31 | 12.00 | 12.00 | 0.000000 | 100.0% |
 
-**Parity failover FSM result (`4` WDM lanes, threshold `0.85 LSB`, simulation):** `100.0%` detection (`8/8` injected fault cycles), max residual `4.13 LSB`. Transitions: cycle `10` `HEALTHY` -> `DRIFT_TRIM` (`0.943 LSB`), cycle `11` `DRIFT_TRIM` -> `DEGRADED_RECAL` (`1.028 LSB`), cycle `12` `DEGRADED_RECAL` -> `ISOLATED_FAILOVER` (`3.721 LSB`).
+**Parity failover FSM result (`4` WDM lanes, threshold `0.85 LSB`, rounded integer comparison, simulation):** `100.0%` detection (`8/8` injected fault cycles), max residual `4.0 LSB`. Transitions: cycle `10` `HEALTHY` -> `DRIFT_TRIM` (`1.0 LSB`), cycle `11` `DRIFT_TRIM` -> `DEGRADED_RECAL` (`1.0 LSB`), cycle `12` `DEGRADED_RECAL` -> `ISOLATED_FAILOVER` (`4.0 LSB`).
 
 ## Reproduce or extend
 

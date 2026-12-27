@@ -131,6 +131,7 @@ def _recombine_bit_sliced(
     phase_shift: float,
     noise_sigma_ratio: float,
     crosstalk_ratio: float,
+    fab_offsets: dict[tuple[int, int], float] | None = None,
 ) -> float:
     """Compute a dot product via unsigned base-2^b slices and differential readouts."""
     mag_bits = cfg.bit_width - 1
@@ -163,7 +164,7 @@ def _recombine_bit_sliced(
                 hat_pos = float(p_pos)
                 hat_neg = float(p_neg)
             else:
-                fab_err = rng.gauss(0.0, cfg.fab_sigma) if cfg.fab_sigma > 0.0 else 0.0
+                fab_err = fab_offsets[(sa, sb)] if fab_offsets is not None else 0.0
                 if pilot_controlled:
                     # Common-mode fab drift within the tile is partially tracked by pilot lane.
                     fab_err *= 1.0 - 0.5 * cfg.pilot_suppression
@@ -173,8 +174,9 @@ def _recombine_bit_sliced(
                 noise_pos = rng.gauss(0.0, noise_sigma_ratio * max_partial)
                 noise_neg = rng.gauss(0.0, noise_sigma_ratio * max_partial)
 
-                raw_pos = p_pos * (gain + fab_err) + xt_pos + noise_pos
-                raw_neg = p_neg * (gain + fab_err) + xt_neg + noise_neg
+                eff_gain = gain * (1.0 + fab_err)
+                raw_pos = p_pos * eff_gain + xt_pos + noise_pos
+                raw_neg = p_neg * eff_gain + xt_neg + noise_neg
 
                 q_pos = _quantize(raw_pos, max_partial, cfg.slice_adc_bits)
                 q_neg = _quantize(raw_neg, max_partial, cfg.slice_adc_bits)
@@ -195,15 +197,15 @@ def _direct_analog_dot(
     phase_shift: float,
     noise_sigma_ratio: float,
     crosstalk_ratio: float,
+    fab_err: float = 0.0,
 ) -> float:
     mag_max = float((1 << (cfg.bit_width - 1)) - 1)
     full_scale = cfg.tile_len * mag_max * mag_max
     exact = float(sum(x * y for x, y in zip(a_vec, b_vec)))
     gain = mzi_quadrature_gain(phase_shift)
-    fab_err = rng.gauss(0.0, cfg.fab_sigma)
     xt = rng.gauss(0.0, crosstalk_ratio * full_scale)
     noise = rng.gauss(0.0, noise_sigma_ratio * full_scale)
-    raw = exact * (gain + fab_err) + xt + noise
+    raw = exact * gain * (1.0 + fab_err) + xt + noise
     # Shift signed range [-FS, +FS] into [0, 2*FS] for ADC quantization.
     q_shifted = _quantize(raw + full_scale, 2.0 * full_scale, cfg.direct_adc_bits)
     return q_shifted - full_scale
@@ -241,6 +243,16 @@ def run_comparison(cfg: ReliabilitySimConfig) -> dict[str, object]:
     # Optical WDM crosstalk is a power ratio at the photodetector (10^(dB/10)).
     crosstalk_ratio = 10.0 ** (cfg.crosstalk_db / 10.0)
 
+    # Sample a static fabrication profile once per simulated device and reuse across
+    # all input trials and both open-loop and pilot-controlled paths.
+    num_slices = math.ceil((cfg.bit_width - 1) / cfg.slice_bits)
+    fab_offsets = {
+        (sa, sb): (rng.gauss(0.0, cfg.fab_sigma) if cfg.fab_sigma > 0.0 else 0.0)
+        for sa in range(num_slices)
+        for sb in range(num_slices)
+    }
+    direct_fab_err = rng.gauss(0.0, cfg.fab_sigma) if cfg.fab_sigma > 0.0 else 0.0
+
     refs: list[float] = []
     direct_preds: list[float] = []
     open_loop_preds: list[float] = []
@@ -252,7 +264,16 @@ def run_comparison(cfg: ReliabilitySimConfig) -> dict[str, object]:
         refs.append(float(sum(x * y for x, y in zip(a_vec, b_vec))))
 
         direct_preds.append(
-            _direct_analog_dot(a_vec, b_vec, cfg, rng, phase_shift, noise_sigma_ratio, crosstalk_ratio)
+            _direct_analog_dot(
+                a_vec,
+                b_vec,
+                cfg,
+                rng,
+                phase_shift,
+                noise_sigma_ratio,
+                crosstalk_ratio,
+                fab_err=direct_fab_err,
+            )
         )
         open_loop_preds.append(
             _recombine_bit_sliced(
@@ -265,6 +286,7 @@ def run_comparison(cfg: ReliabilitySimConfig) -> dict[str, object]:
                 phase_shift=phase_shift,
                 noise_sigma_ratio=noise_sigma_ratio,
                 crosstalk_ratio=crosstalk_ratio,
+                fab_offsets=fab_offsets,
             )
         )
         pilot_preds.append(
@@ -278,6 +300,7 @@ def run_comparison(cfg: ReliabilitySimConfig) -> dict[str, object]:
                 phase_shift=phase_shift,
                 noise_sigma_ratio=noise_sigma_ratio,
                 crosstalk_ratio=crosstalk_ratio,
+                fab_offsets=fab_offsets,
             )
         )
 
@@ -296,9 +319,11 @@ def run_comparison(cfg: ReliabilitySimConfig) -> dict[str, object]:
 
 
 def simulate_parity_failover(cfg: ReliabilitySimConfig) -> dict[str, object]:
-    """Simulate spatial-wavelength parity check and N+1 failover FSM."""
+    """Simulate spatial-wavelength parity check (after ADC rounding) and N+1 failover FSM."""
     rng = random.Random(cfg.seed + 101)
     max_partial = cfg.tile_len * ((1 << cfg.slice_bits) - 1) ** 2
+    parity_full_scale = float(cfg.wdm_channels * max_partial)
+    parity_adc_bits = cfg.slice_adc_bits + math.ceil(math.log2(cfg.wdm_channels))
     noise_sigma = max_partial * (10.0 ** (-cfg.snr_db / 20.0))
 
     # 30 cycles: cycles 0..9 healthy, 10..11 mild drift, 12..19 hard ring unlock on lane 2.
@@ -318,12 +343,20 @@ def simulate_parity_failover(cfg: ReliabilitySimConfig) -> dict[str, object]:
         is_hard_fault = 12 <= cycle <= 19
         is_mild_drift = 10 <= cycle <= 11
         if is_mild_drift:
-            noisy_lanes[2] += 1.2 * cfg.parity_threshold_lsb
+            sign = -1.0 if lanes[2] > max_partial / 2.0 else 1.0
+            noisy_lanes[2] += sign * 1.2 * cfg.parity_threshold_lsb
         elif is_hard_fault:
             injected_fault_cycles += 1
-            noisy_lanes[2] += 4.5 * cfg.parity_threshold_lsb
+            sign = -1.0 if lanes[2] > max_partial / 2.0 else 1.0
+            noisy_lanes[2] += sign * 4.5 * cfg.parity_threshold_lsb
 
-        residual = abs(noisy_parity - sum(noisy_lanes))
+        # Quantize and round each lane and parity readout separately before comparison.
+        rounded_lanes = [
+            int(round(_quantize(v, float(max_partial), cfg.slice_adc_bits)))
+            for v in noisy_lanes
+        ]
+        rounded_parity = int(round(_quantize(noisy_parity, parity_full_scale, parity_adc_bits)))
+        residual = float(abs(rounded_parity - sum(rounded_lanes)))
         max_residual = max(max_residual, residual)
         flagged = residual > cfg.parity_threshold_lsb
         if is_hard_fault and flagged:
@@ -477,6 +510,9 @@ def self_test() -> int:
     fo = simulate_parity_failover(cfg)
     if fo["detection_rate"] != 1.0 or fo["final_state"] != "ISOLATED_FAILOVER":
         print(f"self-test: FAIL parity failover unexpected result: {fo}", file=sys.stderr)
+        return 1
+    if not all(float(t["residual_lsb"]).is_integer() for t in fo["transitions"]):
+        print(f"self-test: FAIL parity residuals must be rounded integers: {fo}", file=sys.stderr)
         return 1
 
     print(
