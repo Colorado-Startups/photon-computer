@@ -11,6 +11,8 @@
         ["python3", "03_hardware/photonic_ic/photon_core_cell.py", "--dry-run"],
         ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--dry-run"],
         ["python3", "03_hardware/simulation/waveguide_fdtd_starter.py", "--dry-run"],
+        ["python3", "03_hardware/reliability/bit_sliced_error_sim.py", "--dry-run"],
+        ["python3", "03_hardware/reliability/bit_sliced_error_sim.py", "--self-test"],
         ["python3", "05_3d_vision/blender/generate_photon_scenes.py", "--dry-run"],
         ["bash", ".claude/hooks/pm-check-voice.sh", "--self-test"],
         ["bash", ".claude/hooks/pm-guard-bypass.sh", "--self-test"]
@@ -24,9 +26,11 @@
     "dryrun-hardware": {
       "$comment": "Compile and validate parameters across all photonic, CAD, FDTD, and Blender starter scripts.",
       "before": [
-        ["python3", "-m", "py_compile", "03_hardware/photonic_ic/photon_core_cell.py", "03_hardware/mechanical_cad/photon_chassis.py", "03_hardware/simulation/waveguide_fdtd_starter.py", "05_3d_vision/blender/generate_photon_scenes.py"],
+        ["python3", "-m", "py_compile", "03_hardware/photonic_ic/photon_core_cell.py", "03_hardware/mechanical_cad/photon_chassis.py", "03_hardware/simulation/waveguide_fdtd_starter.py", "03_hardware/reliability/bit_sliced_error_sim.py", "05_3d_vision/blender/generate_photon_scenes.py"],
         ["python3", "03_hardware/photonic_ic/photon_core_cell.py", "--dry-run"],
         ["python3", "03_hardware/simulation/waveguide_fdtd_starter.py", "--dry-run"],
+        ["python3", "03_hardware/reliability/bit_sliced_error_sim.py", "--dry-run"],
+        ["python3", "03_hardware/reliability/bit_sliced_error_sim.py", "--self-test"],
         ["python3", "05_3d_vision/blender/generate_photon_scenes.py", "--dry-run"]
       ],
       "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--dry-run"]
@@ -42,6 +46,12 @@
       "before": [["pip", "install", "--quiet", "build123d==0.14.0"]],
       "run": ["python3", "03_hardware/mechanical_cad/photon_chassis.py", "--out", "build/cad"],
       "artifacts": ["build/cad/*"]
+    },
+    "sim-reliability": {
+      "$comment": "Cloud CH-05 bit-sliced precision and parity failover sweep.",
+      "before": [["python3", "03_hardware/reliability/bit_sliced_error_sim.py", "--self-test"]],
+      "run": ["python3", "03_hardware/reliability/bit_sliced_error_sim.py", "--sweep", "--out", "build/reliability"],
+      "artifacts": ["build/reliability/*"]
     }
   }
 }

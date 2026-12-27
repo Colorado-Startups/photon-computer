@@ -5,14 +5,14 @@
 ```mermaid
 flowchart LR
   BOARD["Project Board #65<br/>12 mini-plan cards"] --> PR["Branch + Signed Commit<br/>CI + Pinned-SHA Review"]
-  ISSUES["GitHub Issues (Off-Board)<br/>#9-#12 bounded quick fixes"] --> PR
+  ISSUES["GitHub Issues (Off-Board)<br/>#11-#12 open · #9-#10 closed"] --> PR
   PR --> DONE["Merged to main<br/>Pages + Wiki mirror"]
 ```
 
 ## Active queue ([Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65))
 
-- **1 Done (`P0`):** Foundation, Governance, CC0 1.0 Licensing, Bastion CI & 3D Viewer Launch
-- **4 Next (`P1`):** Photon Core v0.2 PIC Cell, Four-Form-Factor CAD Pack, Extreme Reliability Spec (`CH-05`), Blind-Mate Expanded-Beam Standard (`CH-04`)
+- **2 Done (`P0`/`P1`):** Foundation Launch; Extreme Reliability Spec (`CH-05`)
+- **3 Next (`P1`):** Photon Core v0.2 PIC Cell, Four-Form-Factor CAD Pack, Blind-Mate Expanded-Beam Standard (`CH-04`)
 - **2 Next (`P2`):** Open Photonic Memory Testbed (`CH-01`), Chip-Scale Comb & Sub-15 W Personal Budget (`CH-03` & `CH-09`)
 - **5 Ideas (`P2`/`P3`):** Picowatt Nonlinearity FDTD (`CH-02`), Zero-Water Athermal Packaging (`CH-06`), Photonic Compiler IR (`CH-07`), Hero 3D Concept Pack (open tools; Meshy deferred), Reusable 6-Region Template
 
@@ -20,8 +20,6 @@ flowchart LR
 
 | Issue | Scope | Labels |
 | --- | --- | --- |
-| [#9](https://github.com/Colorado-Startups/photon-computer/issues/9) | Cloud CI smoke test for `gdsfactory` GDSII/GLB export | `tooling`, `photonic-ic`, `good first issue`, `P2` |
-| [#10](https://github.com/Colorado-Startups/photon-computer/issues/10) | Cloud CI smoke test for `build123d` STEP/STL export | `tooling`, `mechanical-cad`, `good first issue`, `P2` |
 | [#11](https://github.com/Colorado-Startups/photon-computer/issues/11) | Re-verify 2027 status of QPICs Arvada fab & NIST/JILA microcombs | `fact-correction`, `good first issue`, `P2` |
 | [#12](https://github.com/Colorado-Startups/photon-computer/issues/12) | Automated WCAG 2.2 AA & zero-console-error check in `pages.yml` | `viewer`, `accessibility`, `tooling`, `P2` |
 
@@ -41,3 +39,5 @@ flowchart LR
 | `2026-12-27` | Hardware & 3D Starters (`PR #3`) | Shipped `gdsfactory`, `build123d`, `pymeep`, Blender starters, `provenance.json`, and `cloud-test.json` wiring |
 | `2026-12-27` | 3D Explorer & Wiki (`PR #4`) | Shipped vendored MIT Three.js `0.170.0` explorer in `viewer/` and 7 visual pages in `wiki/` |
 | `2026-12-27` | Board #65, Discussions & Issues | Published public Project Board #65 (12 cards), Discussions `#5`-`#8`, and bounded Issues `#9`-`#12` |
+| `2026-12-27` | Wiki Mirror & Cloud PIC/CAD Pins (`PR #14`, Issues `#9`-`#10`) | Bootstrapped GitHub Wiki and ran `wiki.yml` (`52135070336`); pinned `gdsfactory==9.45.0` (`52135710405`, GDS+GLB, 0 overlaps) and `build123d==0.14.0` (`52135714155`, 10 STEP/STL files) |
+| `2026-12-27` | CH-05 Reliability Spec v0.1 | Shipped `03_hardware/reliability/CH05_reliability_spec.md`, deterministic stdlib simulator (`bit_sliced_error_sim.py`), CI wiring, and `sim-reliability` cloud sweep |
