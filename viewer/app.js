@@ -164,7 +164,7 @@ function resizeRenderer() {
 
 function clearGroup(group) {
   while (group.children.length > 0) {
-    const child = group.children.pop();
+    const child = group.children[group.children.length - 1];
     group.remove(child);
     if (child.geometry) child.geometry.dispose();
     if (child.material) {
@@ -177,10 +177,16 @@ function clearGroup(group) {
   interactiveMeshes = [];
 }
 
-function tagPart(mesh, subsystemId, explodeVec) {
+function tagPart(mesh, subsystemId, explodeVec, highlightEmissive = null) {
   mesh.userData.subsystemId = subsystemId;
   mesh.userData.basePos = mesh.position.clone();
   mesh.userData.explodeVec = explodeVec.clone();
+  if (mesh.material && "emissive" in mesh.material) {
+    mesh.userData.baseEmissiveHex = mesh.material.emissive.getHex();
+    mesh.userData.baseEmissiveIntensity = mesh.material.emissiveIntensity;
+    mesh.userData.highlightEmissiveHex =
+      highlightEmissive !== null ? highlightEmissive : mesh.material.emissive.getHex() || 0x3b52b5;
+  }
   explodableParts.push(mesh);
   interactiveMeshes.push(mesh);
   return mesh;
@@ -413,12 +419,20 @@ function applyExplode() {
 function applyHighlight() {
   for (const mesh of interactiveMeshes) {
     const isHit = mesh.userData.subsystemId === selectedSubsystem;
-    if (mesh.material && "emissiveIntensity" in mesh.material) {
-      mesh.material.emissiveIntensity = isHit ? 0.92 : 0.34;
+    if (mesh.material && "emissive" in mesh.material && "baseEmissiveHex" in mesh.userData) {
+      if (isHit) {
+        mesh.material.emissive.setHex(mesh.userData.highlightEmissiveHex);
+        mesh.material.emissiveIntensity = Math.max(mesh.userData.baseEmissiveIntensity + 0.38, 0.58);
+      } else {
+        mesh.material.emissive.setHex(mesh.userData.baseEmissiveHex);
+        mesh.material.emissiveIntensity = mesh.userData.baseEmissiveIntensity;
+      }
     }
   }
   document.querySelectorAll(".sub-btn").forEach((btn) => {
-    btn.classList.toggle("selected", btn.dataset.id === selectedSubsystem);
+    const selected = btn.dataset.id === selectedSubsystem;
+    btn.classList.toggle("selected", selected);
+    btn.setAttribute("aria-pressed", String(selected));
   });
 }
 
@@ -445,6 +459,7 @@ function buildForm(formKey) {
   const meta = FORM_META[formKey];
   document.getElementById("form-badge").textContent = meta.label;
   document.getElementById("clock-badge").textContent = meta.clock;
+  rootGroup.rotation.y = 0;
   orbit.radius = meta.camRadius;
   orbit.elev = meta.camElev;
   orbit.azim = meta.camAzim;
@@ -461,13 +476,29 @@ function buildForm(formKey) {
 
 function populateSidebar() {
   const list = document.getElementById("subsystem-list");
-  list.innerHTML = "";
+  list.replaceChildren();
   for (const sub of SUBSYSTEMS) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sub-btn";
     btn.dataset.id = sub.id;
-    btn.innerHTML = `<span style="display:flex;align-items:center;gap:0.5rem;"><span class="dot" style="background:${sub.colorHex}"></span>${sub.name}</span><span class="tag">${sub.tag}</span>`;
+    btn.setAttribute("aria-pressed", String(sub.id === selectedSubsystem));
+
+    const left = document.createElement("span");
+    left.className = "sub-label";
+
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.backgroundColor = sub.colorHex;
+    left.appendChild(dot);
+    left.appendChild(document.createTextNode(sub.name));
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = sub.tag;
+
+    btn.appendChild(left);
+    btn.appendChild(tag);
     btn.addEventListener("click", () => showSubsystemDetail(sub.id));
     list.appendChild(btn);
   }
@@ -496,8 +527,17 @@ togglePulsesBtn.addEventListener("click", () => {
 });
 syncPulseBtn();
 
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+reducedMotionQuery.addEventListener("change", (ev) => {
+  if (ev.matches) {
+    pulsesOn = false;
+    syncPulseBtn();
+  }
+});
+
 document.getElementById("reset-camera").addEventListener("click", () => {
   const meta = FORM_META[currentForm];
+  rootGroup.rotation.y = 0;
   orbit.radius = meta.camRadius;
   orbit.elev = meta.camElev;
   orbit.azim = meta.camAzim;
@@ -524,10 +564,15 @@ canvas.addEventListener("pointermove", (e) => {
   updateCamera();
 });
 
+canvas.addEventListener("pointercancel", () => {
+  orbit.dragging = false;
+});
+
 canvas.addEventListener("pointerup", (e) => {
   orbit.dragging = false;
   if (!orbit.moved) {
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
@@ -558,7 +603,7 @@ showSubsystemDetail("die");
 let lastTime = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
-  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
   lastTime = now;
 
   if (pulsesOn) {
