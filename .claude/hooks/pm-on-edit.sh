@@ -5,15 +5,12 @@
 # the tool call and hands it to the two gates that own the rules:
 #
 #   .claude/hooks/pm-check-voice.sh   the mechanical voice check
-#   .claude/hooks/pm-check-facts.sh   the fact-gate reminder
 #
 # Keeping the rules out of here is deliberate. A hook that carries the rules
 # inside itself cannot be reused by the pre-commit hook or by CI, cannot be
 # tested on its own, and turns every rule change into a shell edit.
 #
-# This is the call site that makes the voice gate FIRE on the agent surface
-# rather than WAIT for someone to run /pm-voice-check. It is wired in
-# .claude/settings.json under PostToolUse, matcher "Write|Edit".
+# This is wired in .claude/settings.json under PostToolUse, matcher "Write|Edit".
 #
 # It never blocks. PostToolUse runs after the write has already happened, so
 # blocking would be theatre. Findings go to stderr, where Claude sees them and

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Photon Mountain voice gate, in one place.
+# Photon Computer voice gate, in one place.
 #
 # This script is the single definition of the mechanical voice check. Its call
 # sites, as actually wired:
@@ -11,9 +11,6 @@
 #      clone has run `git config core.hooksPath .githooks`.
 #   3. .github/workflows/voice-check.yml, on files changed in a pull request.
 #      FIRES on every pull request.
-#
-#   The /pm-voice-check slash command also calls it, but that one WAITS for
-#   someone to invoke it. It is not a gate; it is a convenience.
 #
 # If you change the wiring, change this comment in the same edit. A header that
 # claims a call site the settings file does not wire is a defect, not a
@@ -117,6 +114,7 @@ run_check() {
   local targets=() f rel
   for f in "$@"; do
     rel="${f#"$REPO_ROOT"/}"
+    rel="${rel#./}"
     if is_prose "$f" && ! is_exempt "$rel" && [ -r "$f" ]; then
       targets+=("$f")
     fi
@@ -127,7 +125,7 @@ run_check() {
   fi
 
   local output status
-  output="$(python3 "$LINT" "${targets[@]}" 2>&1)"
+  output="$(python3 "$LINT" -- "${targets[@]}" 2>&1)"
   status=$?
 
   if [ "$status" -eq 2 ]; then

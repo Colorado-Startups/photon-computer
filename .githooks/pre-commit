@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Photon Mountain pre-commit gate.
+# Photon Computer pre-commit gate.
 #
 # ---------------------------------------------------------------------------
 # POLICY (decided 2026-09-22, after researching current practice; rerouted
@@ -57,8 +57,8 @@ set -uo pipefail
 # It ships with the hook because a test kept in a scratch directory is not a
 # test; the header of .claude/hooks/pm-guard-bypass.sh tells how one was lost.
 # Its call sites, as wired:
-#   1. .github/workflows/gate-selftests.yml, on a push or pull request that
-#      touches .githooks/, .claude/hooks/ or 04_tools/. FIRES.
+#   1. .github/workflows/ci.yml (`short` job), on every pull request and push
+#      to main. FIRES.
 #   2. Section 3 of this hook, when a commit stages any of the four files.
 #      FIRES, once the clone has set core.hooksPath.
 #   3. .github/workflows/cloud-test.yml, as selftest:pre-commit or selftests

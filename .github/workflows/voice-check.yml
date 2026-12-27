@@ -1,18 +1,7 @@
 name: voice-check
 
-# The deterministic voice gate on the prose changed in a pull request.
-#
-# It runs the SAME script the local Claude Code harness and .githooks/pre-commit
-# run (.claude/hooks/pm-check-voice.sh), rather than reimplementing the check in
-# YAML. That is the point: the gate has one definition and three call sites, so
-# it cannot drift between a laptop, a web edit, and a cloud agent. No AI, no
-# paid dependency, no network.
-#
-# REQUIRED on every pull request (repo ruleset "Required checks", 2026-11-12).
-# It fails only when the lint assigns a FAIL, which today means an em dash or a
-# spaced en dash: literal tests with no false positives. Warnings print and
-# pass. A lint crash maps to 0 inside the hook, so the gate fails open on
-# infrastructure and never on a broken checker.
+# Deterministic voice gate on changed prose in pull requests.
+# Calls .claude/hooks/pm-check-voice.sh so local hooks and CI share one definition.
 
 on:
   pull_request:
@@ -35,7 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # full history, so the diff against the PR base resolves
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Voice gate on changed prose
         env:
@@ -49,15 +39,20 @@ jobs:
           fi
 
           if [ -n "${BASE_SHA:-}" ]; then
-            range="$BASE_SHA HEAD"
+            range=("$BASE_SHA" HEAD)
           else
-            range="HEAD~1 HEAD"
+            range=(HEAD~1 HEAD)
           fi
 
-          changed="$(git diff --name-only --diff-filter=ACM $range \
-            | grep -iE '\.(md|mdx|txt)$' || true)"
+          files=()
+          while IFS= read -r -d '' path; do
+            lower="$(printf '%s' "$path" | tr '[:upper:]' '[:lower:]')"
+            case "$lower" in
+              *.md|*.mdx|*.txt) files+=("$path") ;;
+            esac
+          done < <(git -c core.quotePath=false diff --name-only -z --diff-filter=ACM "${range[@]}")
 
-          if [ -z "$changed" ]; then
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "No changed prose files in this pull request." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -67,11 +62,8 @@ jobs:
             echo
           } >> "$GITHUB_STEP_SUMMARY"
 
-          # Exit 1 means at least one FAIL finding. The hook normalizes it, so
-          # a crash in the lint never reads as one. Route on the code, not on
-          # check names: the lint owns the grades.
           status=0
-          out="$(bash "$HOOK" $changed 2>&1)" || status=$?
+          out="$(bash "$HOOK" "${files[@]}" 2>&1)" || status=$?
 
           if [ -z "$out" ]; then
             echo "Clean. No findings on the changed prose." >> "$GITHUB_STEP_SUMMARY"
@@ -87,9 +79,7 @@ jobs:
           if [ "$status" -eq 1 ]; then
             {
               echo
-              echo 'A FAIL finding reached a pull request. The local hook blocks these,'
-              echo 'so either it is not enabled in that clone or the commit bypassed'
-              echo 'it. Enable it with: `git config core.hooksPath .githooks`'
+              echo 'A FAIL finding reached a pull request. Enable local hooks with: `git config core.hooksPath .githooks`'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
