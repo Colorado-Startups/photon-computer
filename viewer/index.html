@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photon Computer | 3D Explorer</title>
+  <style>
+    :root {
+      --navy: #001970;
+      --ground: #F6F7FB;
+      --card: #FFFFFF;
+      --muted: #545B6B;
+      --alpenglow-deep: #C43C1C;
+      --violet-deep: #5636D6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--ground);
+      color: var(--navy);
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #D8DFEC;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 25, 112, 0.08);
+    }
+    h1 { margin: 0 0 0.75rem; font-size: 2rem; }
+    p { line-height: 1.6; color: var(--muted); }
+    a { color: var(--violet-deep); font-weight: 600; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>Photon Computer</h1>
+      <p>The interactive Three.js 3D Explorer for Personal Computer, Workstation, Stack, and Rack form factors is deploying in the next pull request.</p>
+      <p><a href="https://github.com/Colorado-Startups/photon-computer">Explore the GitHub repository</a></p>
+    </div>
+  </main>
+  <footer>
+    <div>a Colorado Startups project</div>
+    <div>A joint effort with Colorado Compute</div>
+  </footer>
+</body>
+</html>

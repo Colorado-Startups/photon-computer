@@ -1,0 +1,20 @@
+title: "[Idea] "
+labels: []
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Architecture or Feature Idea
+      description: Describe the idea and which form factor (Personal, Workstation, Stack, Rack) or challenge (CH-01 to CH-10) it serves.
+    validations:
+      required: true
+  - type: dropdown
+    id: clock
+    attributes:
+      label: Which Clock?
+      options:
+        - "Clock 1: Operating today (2026)"
+        - "Clock 2: Piloting or standing up (2026-2028)"
+        - "Clock 3: 5 to 20 year horizon (2031-2046)"
+    validations:
+      required: true
