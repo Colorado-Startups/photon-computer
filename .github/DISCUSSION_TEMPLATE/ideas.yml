@@ -5,7 +5,7 @@ body:
     id: idea
     attributes:
       label: Architecture or Feature Idea
-      description: Describe the idea and which form factor (Personal, Workstation, Stack, Rack) or challenge (CH-01 to CH-10) it serves.
+      description: Describe the idea and which form factor (Personal, Stack, Rack) or challenge (CH-01 to CH-10) it serves.
     validations:
       required: true
   - type: dropdown
