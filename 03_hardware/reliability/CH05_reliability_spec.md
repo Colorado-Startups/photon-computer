@@ -1,6 +1,6 @@
 # CH-05 Reliability Specification: Bit-Sliced Precision and Error Control
 
-**Version `0.1` community spec for deterministic error bounds, drift cancellation, and N+1 fault isolation across Photon Computer form factors.**
+**Version `0.1` community spec for deterministic error bounds, drift cancellation, and N+1 fault isolation across Photonic Computer form factors.**
 
 This specification pairs with the zero-dependency Python simulator [`bit_sliced_error_sim.py`](bit_sliced_error_sim.py). All numeric parameters not attributed to a published source are explicitly marked as **simulation assumptions** or **Clock 2/3 design goals**.
 

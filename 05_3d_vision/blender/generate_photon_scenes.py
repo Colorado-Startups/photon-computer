@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Blender scene generator for Photon Computer form factors.
+"""Headless Blender scene generator for Photonic Computer form factors.
 
 Builds procedural anodized-navy (#001970, sRGB converted to linear RGB) open-frame
 assemblies and refractive crystal blades with Alpenglow (#FF5A36), Laser Violet
@@ -135,7 +135,7 @@ def main() -> int:
     else:
         raw_argv = raw_argv[1:]
 
-    parser = argparse.ArgumentParser(description="Validate or export headless Blender Photon Computer scenes.")
+    parser = argparse.ArgumentParser(description="Validate or export headless Blender Photonic Computer scenes.")
     parser.add_argument("--dry-run", action="store_true", help="Validate palette, spacing, and scenes without Blender.")
     parser.add_argument("--out", type=Path, default=Path("build"), help="Output directory for GLB exports.")
     args = parser.parse_args(raw_argv)

@@ -12,4 +12,4 @@ flowchart LR
   CH10["CH-10 Open PDK Bridge"] --> CH03
 ```
 
-Browse every spec in [`02_challenges/`](https://github.com/Colorado-Startups/photon-computer/tree/main/02_challenges).
+Browse every spec in [`02_challenges/`](https://github.com/Colorado-Startups/photonic-computer/tree/main/02_challenges).

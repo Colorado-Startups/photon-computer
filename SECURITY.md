@@ -12,7 +12,7 @@ flowchart LR
 
 ## Reporting a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/Colorado-Startups/photon-computer/security/advisories/new) first so only maintainers see the report, or email **paul@coloradostartups.org**. Never open a public issue for a suspected secret leak.
+Use [GitHub private vulnerability reporting](https://github.com/Colorado-Startups/photonic-computer/security/advisories/new) first so only maintainers see the report, or email **paul@coloradostartups.org**. Never open a public issue for a suspected secret leak.
 
 If you spot a committed secret, report its path without pasting its value. We treat exposed credentials as compromised and rotate them immediately. First reply goal: within seven days (no bug bounty).
 

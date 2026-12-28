@@ -1,6 +1,6 @@
 # 3D Vision Pipeline & Provenance
 
-This folder tracks concept geometry, ray-traced scenes, and provenance metadata for the Photon Computer form factors.
+This folder tracks concept geometry, ray-traced scenes, and provenance metadata for the Photonic Computer form factors.
 
 ## Approved open-source community tools
 

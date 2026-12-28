@@ -1,6 +1,6 @@
 # Grand Challenges (`CH-01` to `CH-10`)
 
-Ten open physics and engineering walls separating today's photonic interconnects from our 5, 10, and 20 year Photon Computer vision. Each file defines the problem, current 2026 baseline, horizon goal, and how anyone can contribute.
+Ten open physics and engineering walls separating today's photonic interconnects from our 5, 10, and 20 year Photonic Computer vision. Each file defines the problem, current 2026 baseline, horizon goal, and how anyone can contribute.
 
 ```mermaid
 flowchart LR

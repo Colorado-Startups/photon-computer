@@ -7,8 +7,8 @@
 
 ---
 
-- [GitHub Repo](https://github.com/Colorado-Startups/photon-computer)
+- [GitHub Repo](https://github.com/Colorado-Startups/photonic-computer)
 - [Project Board #65](https://github.com/orgs/Colorado-Startups/projects/65)
-- [3D Explorer](https://colorado-startups.github.io/photon-computer/)
-- [Discussions](https://github.com/Colorado-Startups/photon-computer/discussions)
-- [Issues](https://github.com/Colorado-Startups/photon-computer/issues)
+- [3D Explorer](https://colorado-startups.github.io/photonic-computer/)
+- [Discussions](https://github.com/Colorado-Startups/photonic-computer/discussions)
+- [Issues](https://github.com/Colorado-Startups/photonic-computer/issues)
