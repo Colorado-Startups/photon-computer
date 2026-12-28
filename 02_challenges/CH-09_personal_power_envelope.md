@@ -7,7 +7,7 @@ Even if a photonic die computes at femtojoules per operation, wall-plug laser in
 Clock 2/3. Commercial optical pilots sit inside server chassis with PCIe cards and x86 hosts (Q.ANT NPU 2 at LRZ, March 2026). No general-purpose silent desktop photonic computer ships today.
 
 ## Target Goal
-Clock 3 horizon goal: a complete end-to-end wall-plug power budget under `15 W` for a 1-core Personal Photon Computer (laser + photonic die + memory bridge + control + I/O) running silently on passive cooling.
+Clock 3 horizon goal: a complete end-to-end wall-plug power budget under `15 W` for a 1-core Personal Photonic Computer (laser + photonic die + memory bridge + control + I/O) running silently on passive cooling.
 
 ## How to Contribute
 - Maintain a transparent spreadsheet/JSON power budget listing every watt from wall plug to photon.

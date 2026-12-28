@@ -1,3 +1,3 @@
-# Photon Computer: CLAUDE.md
+# Photonic Computer: CLAUDE.md
 
-See [`AGENTS.md`](AGENTS.md) for the canonical operating manual for all AI agents and automated contributors working in `Colorado-Startups/photon-computer`.
+See [`AGENTS.md`](AGENTS.md) for the canonical operating manual for all AI agents and automated contributors working in `Colorado-Startups/photonic-computer`.

@@ -1,4 +1,4 @@
-# Contributing to Photon Computer
+# Contributing to Photonic Computer
 
 Thank you for helping build an open, honest, community-designed photonic computer. Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -22,9 +22,9 @@ flowchart LR
 
 ## Work tracking rules
 
-- **Feature or improvement mini-plans:** track on the Photon Computer org Project Board (`Ideas`, `Next`, `Doing`, `Done`).
+- **Feature or improvement mini-plans:** track on the Photonic Computer org Project Board (`Ideas`, `Next`, `Doing`, `Done`).
 - **Bugs, fact corrections, and quick fixes:** open a GitHub Issue using one of the structured forms in `.github/ISSUE_TEMPLATE/`.
-- **Architecture ideas, research papers, and 3D showcases:** post in [GitHub Discussions](https://github.com/Colorado-Startups/photon-computer/discussions).
+- **Architecture ideas, research papers, and 3D showcases:** post in [GitHub Discussions](https://github.com/Colorado-Startups/photonic-computer/discussions).
 
 ## Open-source 3D and AI-disclosure policy
 

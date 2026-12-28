@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parametric mechanical CAD starter for Photon Computer (build123d).
+"""Parametric mechanical CAD starter for Photonic Computer (build123d).
 
 Defines the shared modular Photon Core crystal blade and all three form-factor
 enclosures: Personal Computer, Stack (with vertical blind-mate alignment
@@ -139,7 +139,7 @@ def build_cad(out_dir: Path) -> dict[str, object]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate or export parametric Photon Computer CAD.")
+    parser = argparse.ArgumentParser(description="Validate or export parametric Photonic Computer CAD.")
     parser.add_argument("--dry-run", action="store_true", help="Validate dimensions without build123d.")
     parser.add_argument("--out", type=Path, default=Path("build"), help="Output directory for STEP/STL.")
     args = parser.parse_args()

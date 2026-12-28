@@ -1,6 +1,6 @@
-# Photon Computer: Agent Instructions
+# Photonic Computer: Agent Instructions
 
-Canonical guide for AI coding agents and automated contributors working in `Colorado-Startups/photon-computer`. [`CLAUDE.md`](CLAUDE.md) points here.
+Canonical guide for AI coding agents and automated contributors working in `Colorado-Startups/photonic-computer`. [`CLAUDE.md`](CLAUDE.md) points here.
 
 ## Precedence
 

@@ -1,6 +1,6 @@
 # Task Protocol
 
-Four-step lifecycle for every Photon Computer change.
+Four-step lifecycle for every Photonic Computer change.
 
 ```mermaid
 flowchart LR

@@ -2,7 +2,7 @@
 
 Fiction is **not** physics, and we keep it strictly separated from [`research_atlas.md`](research_atlas.md). Yet world science fiction has shaped the form factors, modularity, and ambition of optical computing for decades. This archive captures design ideas worth translating into testable engineering hypotheses.
 
-| Work / Tradition | Concept | Design Translation for Photon Computer |
+| Work / Tradition | Concept | Design Translation for Photonic Computer |
 | --- | --- | --- |
 | ***Star Trek* (USA)** | Isolinear optical chips and bio-neural gel packs | Swappable translucent crystal cartridges (`Photon Core` blades) sliding cleanly into an optical bus (`CH-04`) |
 | **Kryptonian memory crystals (USA)** | 3D crystalline holographic storage and optical consoles | Volumetric refractive lattices and non-volatile optical crystal memory (`CH-01`, `CH-08`) |
@@ -13,4 +13,4 @@ Fiction is **not** physics, and we keep it strictly separated from [`research_at
 
 ## How to contribute
 
-Open a thread in [GitHub Discussions](https://github.com/Colorado-Startups/photon-computer/discussions) citing works from Africa, Latin America, Europe, South Asia, East Asia, or the Middle East that explore light, glass, crystal, or zero-heat computing. Include a concrete testable engineering question inspired by the concept.
+Open a thread in [GitHub Discussions](https://github.com/Colorado-Startups/photonic-computer/discussions) citing works from Africa, Latin America, Europe, South Asia, East Asia, or the Middle East that explore light, glass, crystal, or zero-heat computing. Include a concrete testable engineering question inspired by the concept.

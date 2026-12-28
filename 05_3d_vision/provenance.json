@@ -6,7 +6,7 @@
       "tool": "Blender 4.x Python (procedural)",
       "license": "CC0-1.0 OR 0BSD",
       "ai_generated": false,
-      "source_notes": "Original procedural geometry script built for Colorado-Startups/photon-computer using the #001970 navy floor palette."
+      "source_notes": "Original procedural geometry script built for Colorado-Startups/photonic-computer using the #001970 navy floor palette."
     },
     {
       "asset": "03_hardware/mechanical_cad/photon_chassis.py",

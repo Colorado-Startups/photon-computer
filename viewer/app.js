@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
 
-const REPO_BASE = "https://github.com/Colorado-Startups/photon-computer/blob/main/02_challenges/";
+const REPO_BASE = "https://github.com/Colorado-Startups/photonic-computer/blob/main/02_challenges/";
 
 const PALETTE = {
   navy: 0x001970,

@@ -1,10 +1,10 @@
 # Global Research Atlas
 
-Curated, dated tracker of real breakthroughs informing our 5, 10, and 20 year Photon Computer architecture (compiled and checked `2026-12-27`). Flag stale entries with a [Fact Correction Issue](https://github.com/Colorado-Startups/photon-computer/issues/new?template=2-fact-correction.yml).
+Curated, dated tracker of real breakthroughs informing our 5, 10, and 20 year Photonic Computer architecture (compiled and checked `2026-12-27`). Flag stale entries with a [Fact Correction Issue](https://github.com/Colorado-Startups/photonic-computer/issues/new?template=2-fact-correction.yml).
 
 ## Colorado and Front Range
 
-| Institution / Company | Verified Focus (read `2026-12-27`) | Clock | How It Feeds Photon Computer | Primary Source |
+| Institution / Company | Verified Focus (read `2026-12-27`) | Clock | How It Feeds Photonic Computer | Primary Source |
 | --- | --- | --- | --- | --- |
 | **NIST Boulder** | 18,000 sq ft ISO class 5 Microfabrication Facility (`100 mm` wafers); chip-scale optical lattice clocks & microresonator frequency combs on $\text{Si}_3\text{N}_4$ and $\text{Ta}_2\text{O}_5$; Superconducting Optoelectronic Networks (SOENs) with single-photon nanowire synapses reported `30,000x` faster than biological neurons | Clock 1 (lab) / Clock 3 (SOEN) | Master optical clock, WDM comb engine (`CH-03`), ultralow-loss foundry processes, single-photon neuromorphic horizon | [nist.gov/pml/bmf](https://www.nist.gov/pml/bmf), [nist.gov/noac](https://nist.gov/noac/technology/time-and-frequency/optical-clock-integrated-photonics), [IEEE Spectrum](https://spectrum.ieee.org/neuromorphic-computing-superconducting-synapse) |
 | **JILA (CU Boulder + NIST)** | Femtosecond optical frequency combs and record-setting optical lattice atomic clocks | Clock 1 | Multi-wavelength coherent timing references for `CH-03` | [nist.gov JILA report](https://www.nist.gov/document/quantum-physics-reportpdf) |

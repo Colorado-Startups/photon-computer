@@ -8,4 +8,4 @@ One modular optical cartridge (`Photon Core`, `120 x 65 x 14 mm` goal envelope) 
 | **Stack** | 4 to 64 cores (1-tier desk to vertical cluster) | 75 W to 800 W | Vertical expanded-beam blind-mate buses, zero patch cables |
 | **Rack** | 128+ cores per 2U/4U sled group | Fraction of copper racks (goal) | Zero-water dry ambient cooling |
 
-Full canonical spec: [`01_vision/architecture.md`](https://github.com/Colorado-Startups/photon-computer/blob/main/01_vision/architecture.md).
+Full canonical spec: [`01_vision/architecture.md`](https://github.com/Colorado-Startups/photonic-computer/blob/main/01_vision/architecture.md).
